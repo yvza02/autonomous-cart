@@ -1,0 +1,109 @@
+motor_driver:
+  ros__parameters:
+    cmd_vel_topic: /cmd_vel
+    port: /dev/ttyUSB0
+    baud: 115200
+    max_forward: 200.0
+    max_turn: 200.0
+
+gyro:
+  ros__parameters:
+    enable: true
+    topic: gyro_heading
+    period: 0.05
+
+lidar_obstacle:
+  ros__parameters:
+    port: /dev/ttyUSB1
+    baud: 128000
+    topic: lidar_sectors
+    period: 0.05
+
+apriltag_detector:
+  ros__parameters:
+    topic: apriltag_detections
+    pose_topic: apriltag_pose
+    camera_index: 0
+    width: 1280
+    height: 720
+    target_id: 0
+    tag_size_m: 0.20
+    fx: 510.0
+    fy: 510.0
+    cal_factor: 1.94
+    period: 0.1
+
+mission:
+  ros__parameters:
+    # Startup / command
+    use_state_machine: true
+    auto_start: false
+    mode: A
+    mode_topic: mission_mode_cmd
+
+    # Hardware toggles
+    enable_gyro: true
+    enable_lidar: true
+
+    # Mission ports (motor controller serial)
+    port: /dev/ttyUSB0
+    baud: 115200
+
+    # LiDAR (used only when enable_lidar=true)
+    lidar_port: /dev/ttyUSB1
+    lidar_baud: 128000
+
+    # Camera (used for AprilTag)
+    camera_index: 0
+    camera_width: 1280
+    camera_height: 720
+
+    # AprilTag pose calibration
+    tag_size_m: 0.20
+    fx: 510.0
+    fy: 510.0
+    cal_factor: 1.94
+
+    # Control loop
+    control_rate_hz: 20.0
+
+    # Approach behavior
+    approach_stop_distance_m: 0.9
+    final_stop_distance_m: 0.5
+    center_deadband_px: 6.0
+    steer_offset_px: 80.0
+
+    # LiDAR avoidance thresholds (mm)
+    lidar_front_trigger_mm: 500.0
+    lidar_side_clear_mm: 1100.0
+
+    # Avoidance timing (seconds)
+    avoid_forward_time_s: 15.0
+
+mission_gui:
+  ros__parameters:
+    topic: mission_mode_cmd
+
+safety_controller:
+  ros__parameters:
+    apriltag_pose_topic: apriltag_pose
+    lidar_sectors_topic: lidar_sectors
+    cmd_vel_topic: /cmd_vel
+    control_rate_hz: 20.0
+
+    tag_timeout_s: 0.35
+    desired_distance_m: 0.8
+
+    max_linear_green_mps: 0.6
+    max_linear_yellow_mps: 0.2
+    max_angular_radps: 1.2
+
+    k_linear: 0.8
+    k_angular: 1.5
+    invert_angular: false
+
+    lidar_distance_unit: mm
+    lidar_unknown_is_stop: true
+    zone_stop_m: 0.5
+    zone_slow_m: 1.5
+    zone_slow_scale: 0.5
